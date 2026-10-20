@@ -1,6 +1,6 @@
 # Sessions, Usage and Budgets
 
-AgentDock records every agent session on every runner — fleet workers, the orchestrator, skill runs, Board card workers and the sessions you start yourself in a terminal — and prices every LLM request it made. You see what ran, what it cost, and you can cap spend before it surprises you. This page covers the session view, how cost is computed, the Usage screen and budgets.
+Nautelle records every agent session on every runner — fleet workers, the orchestrator, skill runs, Board card workers and the sessions you start yourself in a terminal — and prices every LLM request it made. You see what ran, what it cost, and you can cap spend before it surprises you. This page covers the session view, how cost is computed, the Usage screen and budgets.
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ Session content also powers [Capture](Board-and-Cards) of follow-up work from ma
 
 ## Cost: API-equivalent
 
-AgentDock shows **API-equivalent cost** — what the recorded tokens would cost at public API prices — because agents often run on subscriptions where real spend per run is not observable. It is the same unit across runtimes and over time, and budgets use it.
+Nautelle shows **API-equivalent cost** — what the recorded tokens would cost at public API prices — because agents often run on subscriptions where real spend per run is not observable. It is the same unit across runtimes and over time, and budgets use it.
 
 - Tokens are split into buckets: input, output, cache read, cache write (5 min / 1 h) and reasoning.
 - Prices come from a **versioned price table**, seeded from Langfuse's public model prices. A model is matched by a pattern and can have tiers.
@@ -69,7 +69,7 @@ Admins edit prices in **Admin › Prices**. An edit never changes rows in place:
 
 Numbers come from hourly rollups updated at ingest. Non-admins see only the projects they belong to. Usage also has a **Token saver** section with what [Token Saver](Token-Saver) saved, and a **Set a budget** button.
 
-The runner also listens for OpenTelemetry logs on `127.0.0.1:4318`, so sessions with telemetry on report each request live instead of waiting for the transcript. `agentdock-runner setup claude` configures this (see [Installing the Runner](Installing-the-Runner#4-connect-claude-code)).
+The runner also listens for OpenTelemetry logs on `127.0.0.1:4318`, so sessions with telemetry on report each request live instead of waiting for the transcript. `nautelle-runner setup claude` configures this (see [Installing the Runner](Installing-the-Runner#4-connect-claude-code)).
 
 ## Budgets
 
@@ -97,6 +97,6 @@ Admins manage project and user budgets; project operators can view their project
 ## See also
 
 - [Token Saver](Token-Saver) · [Notifications and Telegram](Telegram) · [Security and Access](Security-and-Access)
-- [Cost model](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/cost-model.md)
+- [Cost model](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/cost-model.md)
 
-Decisions: [ADR-0003](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0003-usage-from-opentelemetry-transcripts-as-backfill.md) · [ADR-0009](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0009-api-equivalent-cost-from-a-versioned-price-table.md) · [ADR-0021](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0050](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0050-viewers-read-session-content-and-action-request-input.md) · Spec: [#12](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/12-agent-sessions.md), [#13](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/13-tokens-and-cost.md), [#28](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/28-budgets.md)
+Decisions: [ADR-0003](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0003-usage-from-opentelemetry-transcripts-as-backfill.md) · [ADR-0009](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0009-api-equivalent-cost-from-a-versioned-price-table.md) · [ADR-0021](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0050](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0050-viewers-read-session-content-and-action-request-input.md) · Spec: [#12](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/12-agent-sessions.md), [#13](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/13-tokens-and-cost.md), [#28](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/28-budgets.md)

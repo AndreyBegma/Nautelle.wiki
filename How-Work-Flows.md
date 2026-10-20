@@ -1,6 +1,6 @@
 # How work flows
 
-A piece of work in AgentDock starts as one sentence and ends as a merged pull
+A piece of work in Nautelle starts as one sentence and ends as a merged pull
 request. This page follows it end to end: the intake interview, the
 candidates you accept, the optional design, the card worker, the pull request
 that ships itself, CI, and the merge. Each step links to a page with the
@@ -64,7 +64,7 @@ the first accepted card.
 
 ### 3. Design (optional)
 
-A card or a stack can need a design. AgentDock draws self-contained HTML
+A card or a stack can need a design. Nautelle draws self-contained HTML
 mockups from the project's UI profile. You pin comments, ask for a revision,
 and **Approve**. The approved frames are committed into the card's branch,
 and the worker reads them from there. In a stack with a design, Run on any of
@@ -81,7 +81,7 @@ gives the card:
 - its own tmux session;
 - its own interactive Claude Code session.
 
-The worker prompt is AgentDock's fixed, versioned prompt. It carries the
+The worker prompt is Nautelle's fixed, versioned prompt. It carries the
 card, its spec, the project's coding rules and, for a stack card, the stack's
 approved design. Cards that depend on others can start by themselves with
 **Auto-run when ready**.
@@ -96,7 +96,7 @@ spec link, what changed and the acceptance checklist.
 
 ### 6. CI
 
-AgentDock reads the PR's checks through the runner:
+Nautelle reads the PR's checks through the runner:
 
 - **Red** checks, or a merge conflict with the base, start an automatic fix
   round in the same session. There are at most three per PR; after that the
@@ -157,7 +157,7 @@ flowchart LR
 ```
 
 GitHub issues are the fleet's task queue. The orchestrator owns its slots, and
-AgentDock observes them, mirrors them on the Board, and lets you start, stop
+Nautelle observes them, mirrors them on the Board, and lets you start, stop
 and message them.
 → [Fleet and Orchestrator](Fleet-and-Orchestrator)
 
@@ -174,10 +174,10 @@ and message them.
   [Fleet and Orchestrator](Fleet-and-Orchestrator)
 
 Decisions:
-[ADR-0024](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
-[ADR-0035](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0035-a-card-ships-itself.md) ·
-[ADR-0037](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0037-new-work-is-one-intake-that-can-split.md) ·
-[ADR-0043](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0043-a-card-pr-ci-never-reported-on-is-retriggered-once.md) ·
-[ADR-0058](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0058-new-work-cards-are-candidates-until-accepted.md) ·
-Spec: [#359](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/359-card-ships-itself.md),
-[#409](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/409-new-work-intake-can-split.md)
+[ADR-0024](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
+[ADR-0035](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0035-a-card-ships-itself.md) ·
+[ADR-0037](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0037-new-work-is-one-intake-that-can-split.md) ·
+[ADR-0043](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0043-a-card-pr-ci-never-reported-on-is-retriggered-once.md) ·
+[ADR-0058](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0058-new-work-cards-are-candidates-until-accepted.md) ·
+Spec: [#359](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/359-card-ships-itself.md),
+[#409](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/409-new-work-intake-can-split.md)

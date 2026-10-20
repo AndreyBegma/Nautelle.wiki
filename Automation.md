@@ -1,6 +1,6 @@
 # Automation
 
-AgentDock can start agent work without anyone at a keyboard: run a **skill** on a project, fire it on a **schedule**, trigger it from an outside system with an **inbound webhook**, push AgentDock's own events out with **outbound webhooks**, and learn about GitHub changes instantly through a **GitHub App**. Every automated start sends the same typed runner command a person would, so it shows up as an ordinary run in history, priced and subject to [budgets](Sessions-Usage-and-Budgets#budgets).
+Nautelle can start agent work without anyone at a keyboard: run a **skill** on a project, fire it on a **schedule**, trigger it from an outside system with an **inbound webhook**, push Nautelle's own events out with **outbound webhooks**, and learn about GitHub changes instantly through a **GitHub App**. Every automated start sends the same typed runner command a person would, so it shows up as an ordinary run in history, priced and subject to [budgets](Sessions-Usage-and-Budgets#budgets).
 
 ```mermaid
 flowchart LR
@@ -10,13 +10,13 @@ flowchart LR
   gate{"Budget gate"} --> cmd["Typed runner command<br/>skill.run · orchestrator.start"]
   cmd --> runner["Runner: own worktree<br/>+ tmux session"]
   runner --> out["Report or pull request"]
-  events["AgentDock events"] --> outhook["Outbound webhooks<br/>signed, retried"]
+  events["Nautelle events"] --> outhook["Outbound webhooks<br/>signed, retried"]
   gh["GitHub App"] -->|"poll now"| runner
 ```
 
 ## Skills
 
-A skill is a packaged agent workflow (`SKILL.md`). AgentDock lets you find, install and run skills per project.
+A skill is a packaged agent workflow (`SKILL.md`). Nautelle lets you find, install and run skills per project.
 
 **Find and install**
 
@@ -74,9 +74,9 @@ Admins manage webhooks under **Admin › Integrations**.
 - `POST /hooks/<triggerId>`, JSON only, signed:
 
   ```
-  X-AgentDock-Timestamp: <unix seconds>
-  X-AgentDock-Delivery:  <unique id>
-  X-AgentDock-Signature: sha256=HMAC-SHA256(secret, "<timestamp>.<delivery>.<raw body>")
+  X-Nautelle-Timestamp: <unix seconds>
+  X-Nautelle-Delivery:  <unique id>
+  X-Nautelle-Signature: sha256=HMAC-SHA256(secret, "<timestamp>.<delivery>.<raw body>")
   ```
 
 - The action is a skill run or `orchestrator next` on one project. Skill arguments may use `{{payload.<path>}}` placeholders, limited to the paths you allow.
@@ -85,9 +85,9 @@ Admins manage webhooks under **Admin › Integrations**.
 
 ### Outbound webhooks
 
-**Integrations › Webhooks** sends AgentDock events — orchestrator, slots, pull requests, a person needed, budget alerts and more — to a URL you choose (n8n, Slack, your own bot).
+**Integrations › Webhooks** sends Nautelle events — orchestrator, slots, pull requests, a person needed, budget alerts and more — to a URL you choose (n8n, Slack, your own bot).
 
-- Each delivery is signed: `X-AgentDock-Signature: t=<unix>,v1=HMAC-SHA256(secret, "<t>.<body>")`, with `X-AgentDock-Event` and `X-AgentDock-Delivery`.
+- Each delivery is signed: `X-Nautelle-Signature: t=<unix>,v1=HMAC-SHA256(secret, "<t>.<body>")`, with `X-Nautelle-Event` and `X-Nautelle-Delivery`.
 - Payloads are a fixed envelope built from an allowlist of fields, never raw events.
 - Failed deliveries retry with exponential backoff, up to 8 attempts. After 10 consecutive failures the webhook's circuit opens for 15 minutes.
 - A **delivery log** shows each attempt; you can **redeliver** or send a **test**.
@@ -95,7 +95,7 @@ Admins manage webhooks under **Admin › Integrations**.
 
 ## GitHub App
 
-Without an App, each runner polls its projects' issues and pull requests every 60 seconds. A GitHub App pushes the same facts the moment they happen, and AgentDock turns each delivery into an immediate poll on the right runner.
+Without an App, each runner polls its projects' issues and pull requests every 60 seconds. A GitHub App pushes the same facts the moment they happen, and Nautelle turns each delivery into an immediate poll on the right runner.
 
 1. Set `APP_ENCRYPTION_KEY` (and `PUBLIC_URL`, so GitHub can reach the server) in the API environment — see [Self-Hosting](Self-Hosting#environment-variables).
 2. Open **Admin › Integrations › GitHub** and choose **Create GitHub App**. GitHub's manifest flow creates a **read-only** App (issues, pull requests, checks, statuses, contents).
@@ -106,6 +106,6 @@ GitHub must reach `<PUBLIC_URL>/hooks/github` over HTTPS — a public reverse pr
 ## See also
 
 - [Fleet and Orchestrator](Fleet-and-Orchestrator) · [Sessions, Usage and Budgets](Sessions-Usage-and-Budgets) · [Security and Access](Security-and-Access)
-- [GitHub App architecture](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/github-app.md)
+- [GitHub App architecture](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/github-app.md)
 
-Decisions: [ADR-0004](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md) · [ADR-0007](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0007-postgresql-only.md) · [ADR-0015](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md) · Spec: [#24](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/24-skills.md), [#25](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/25-cron-schedules.md), [#26](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/26-webhooks.md), [#27](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/27-github-app.md), [#123](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/123-schedules-on-bullmq.md)
+Decisions: [ADR-0004](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md) · [ADR-0007](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0007-postgresql-only.md) · [ADR-0015](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md) · Spec: [#24](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/24-skills.md), [#25](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/25-cron-schedules.md), [#26](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/26-webhooks.md), [#27](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/27-github-app.md), [#123](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/123-schedules-on-bullmq.md)

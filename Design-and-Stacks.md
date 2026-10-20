@@ -1,6 +1,6 @@
 # Design and Stacks
 
-Before an agent builds a UI change, AgentDock can draw it. A design is a set
+Before an agent builds a UI change, Nautelle can draw it. A design is a set
 of self-contained HTML mockups in your project's own look. You review them in
 a full-screen viewer, pin comments, ask for revisions and approve. The worker
 then builds from the approved frames. A **stack** goes one step further: a
@@ -83,7 +83,7 @@ sheet, the toolbar keeps the presets and zoom, and Approve works at 375 px.
 
 ## What a mockup may contain
 
-Mockups run in a sandboxed frame with no access to AgentDock: no cookies, no
+Mockups run in a sandboxed frame with no access to Nautelle: no cookies, no
 storage, no network calls, no forms that submit and no navigation. External
 scripts, styles and fonts load only from a fixed allowlist of CDNs, at exact
 versions. A mockup that breaks a rule fails its turn with the reason.
@@ -155,16 +155,16 @@ Under **Settings › Design**:
   [Project Settings](Project-Settings)
 
 Decisions:
-[ADR-0022](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0022-design-stage-html-mockups-from-a-ui-profile.md) ·
-[ADR-0025](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0025-a-design-has-one-owner-a-plan-task-or-a-board-card.md) ·
-[ADR-0041](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0041-a-design-revision-holds-named-frames.md) ·
-[ADR-0044](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0044-stacks-staged-cards-under-one-shared-design.md) ·
-[ADR-0054](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0054-a-person-may-group-board-cards-into-a-stack.md) ·
-Spec: [#223](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/223-design-stage.md),
-[#441](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/441-let-a-design-hold-any-number-of-named-fr.md),
-[#480](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/480-add-card-stacks-staged-cards-sharing-one.md),
-[#502](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/502-add-a-switch-on-the-stack-page-to-turn-t.md),
-[#519](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/519-make-the-design-viewer-usable-for-review.md),
-[#527](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/527-feed-the-stack-s-approved-design-to-ever.md),
-[#588](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/588-let-users-group-board-cards-into-a-manua.md),
-[#604](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/604-always-apply-the-project-s-default-desig.md)
+[ADR-0022](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0022-design-stage-html-mockups-from-a-ui-profile.md) ·
+[ADR-0025](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0025-a-design-has-one-owner-a-plan-task-or-a-board-card.md) ·
+[ADR-0041](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0041-a-design-revision-holds-named-frames.md) ·
+[ADR-0044](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0044-stacks-staged-cards-under-one-shared-design.md) ·
+[ADR-0054](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0054-a-person-may-group-board-cards-into-a-stack.md) ·
+Spec: [#223](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/223-design-stage.md),
+[#441](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/441-let-a-design-hold-any-number-of-named-fr.md),
+[#480](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/480-add-card-stacks-staged-cards-sharing-one.md),
+[#502](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/502-add-a-switch-on-the-stack-page-to-turn-t.md),
+[#519](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/519-make-the-design-viewer-usable-for-review.md),
+[#527](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/527-feed-the-stack-s-approved-design-to-ever.md),
+[#588](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/588-let-users-group-board-cards-into-a-manua.md),
+[#604](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/604-always-apply-the-project-s-default-desig.md)

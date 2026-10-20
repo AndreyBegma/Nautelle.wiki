@@ -101,7 +101,7 @@ A short summary on top is written by a small model on the runner. If the runner 
 ## See also
 
 - [Token Saver](Token-Saver) · [Context Handoff](Context-Handoff) · [Telegram](Telegram)
-- User guide: [docs/guides/steward.md](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/guides/steward.md)
-- Runner events and commands: [docs/architecture/runner-protocol.md](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/runner-protocol.md)
+- User guide: [docs/guides/steward.md](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/guides/steward.md)
+- Runner events and commands: [docs/architecture/runner-protocol.md](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/runner-protocol.md)
 
-Decisions: [ADR-0040](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0040-steward.md) · Spec: #447, #491
+Decisions: [ADR-0040](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0040-steward.md) · Spec: #447, #491

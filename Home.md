@@ -1,9 +1,9 @@
-# AgentDock
+# Nautelle
 
 **One place to see, steer, approve and pay for every AI coding agent you run.**
 
-AgentDock is a self-hosted control plane for Claude Code agent fleets. You
-describe work in a sentence. AgentDock interviews you and turns the answer into
+Nautelle (formerly AgentDock) is a self-hosted control plane for Claude Code agent fleets. You
+describe work in a sentence. Nautelle interviews you and turns the answer into
 cards on a board. It can draw a design first. Then it runs a dedicated agent for
 each card on your own machines, and that agent ships a pull request. Everything
 the agents do, and everything it costs, is in one web app, in Telegram and in
@@ -18,7 +18,7 @@ the terminal you already use.
 
 | | |
 |---|---|
-| 🚀 **[Getting started](Getting-Started)** | Run AgentDock locally, pair a runner and connect your first project in about 15 minutes. |
+| 🚀 **[Getting started](Getting-Started)** | Run Nautelle locally, pair a runner and connect your first project in about 15 minutes. |
 | 🔁 **[How work flows](How-Work-Flows)** | The life of a piece of work, from one sentence to a merged pull request. |
 | 🧩 **[Architecture](Architecture)** | The control plane, the runner, and what runs where. |
 
@@ -63,12 +63,12 @@ the terminal you already use.
 
 ## Status
 
-AgentDock is under active development and ships from `develop` several times a
+Nautelle is under active development and ships from `develop` several times a
 day. Orchestrator slots and card workers run **Claude Code**. Codex sessions
 are listed, but Codex workers are the next milestone
-([roadmap](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/product/roadmap.md)).
+([roadmap](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/product/roadmap.md)).
 
 The engineering source of truth is
-[`docs/`](https://github.com/AndreyBegma/AgentDock/tree/develop/docs) in the
+[`docs/`](https://github.com/AndreyBegma/Nautelle/tree/develop/docs) in the
 repository: architecture decision records (ADRs), specifications and the
 architecture. Wiki pages link to the decisions they describe.

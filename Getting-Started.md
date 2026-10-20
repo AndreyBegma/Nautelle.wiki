@@ -18,12 +18,12 @@ flowchart LR
 | On the machine with your repositories: `tmux`, `git`, a signed-in `gh` and Claude Code | the runner launches and watches agents with them |
 
 The control plane and the runner can live on the same machine. That is the
-easiest way to try AgentDock.
+easiest way to try Nautelle.
 
 ## 1. Start the control plane
 
 ```sh
-git clone https://github.com/AndreyBegma/AgentDock && cd AgentDock
+git clone https://github.com/AndreyBegma/Nautelle && cd Nautelle
 bun install
 
 cp docker/.env.example docker/.env
@@ -60,9 +60,9 @@ checks the API.
 2. On the machine that holds your repositories, install the runner and pair it:
 
    ```sh
-   brew install andreybegma/tap/agentdock-runner   # or: npm i -g agentdock-runner
-   agentdock-runner pair --server http://localhost:8180 --code XXXX-XXXX --allow-root ~/dev
-   agentdock-runner install-service
+   brew install andreybegma/tap/nautelle-runner   # or: npm i -g nautelle-runner
+   nautelle-runner pair --server http://localhost:8180 --code XXXX-XXXX --allow-root ~/dev
+   nautelle-runner install-service
    ```
 
 3. Start the service with the command `install-service` prints. The runner
@@ -73,7 +73,7 @@ watch anything outside them. The [runner guide](Installing-the-Runner) covers
 the other options and the local security policy.
 
 > [!TIP]
-> Every AgentDock server has a public **/install** page with the same steps,
+> Every Nautelle server has a public **/install** page with the same steps,
 > with the server address already filled in.
 
 ## 4. Connect a project
@@ -81,7 +81,7 @@ the other options and the local security policy.
 1. Open **Projects › Connect project**.
 2. Pick the runner and enter the absolute path of a git repository under an
    allowed root.
-3. AgentDock asks the runner to inspect it. The runner detects the GitHub
+3. Nautelle asks the runner to inspect it. The runner detects the GitHub
    origin, the base branch, any Code Sentinel configuration and where the
    project's docs live. Review the result and connect.
 
@@ -89,13 +89,13 @@ Only GitHub repositories can be connected.
 
 ## 5. Hook up Claude Code
 
-Install the AgentDock plugin into the Claude Code profile the runner uses.
-This makes your terminal sessions visible and gives agents the AgentDock MCP
+Install the Nautelle plugin into the Claude Code profile the runner uses.
+This makes your terminal sessions visible and gives agents the Nautelle MCP
 tools:
 
 ```sh
-agentdock-runner profiles                      # find the profile key
-agentdock-runner setup claude --profile <key>
+nautelle-runner profiles                      # find the profile key
+nautelle-runner setup claude --profile <key>
 ```
 
 Restart any open Claude Code sessions. **Project › Settings › Sessions** shows a
@@ -108,7 +108,7 @@ checklist of what is done and what is still left. See
 2. Describe the change in one sentence, in any language, and answer the
    interview questions. To skip the rest, choose **Enough — generate**.
 3. Review the candidate card in **Drafts** and accept it. It moves to **To Do**.
-4. Choose **Run**, then pick a profile and a model. AgentDock recommends one.
+4. Choose **Run**, then pick a profile and a model. Nautelle recommends one.
 5. Watch the card move to **In progress**. A draft pull request appears while
    the agent works. When it finishes, the card moves to **Finished** with a
    ready pull request.
@@ -119,7 +119,7 @@ The full lifecycle is in [How work flows](How-Work-Flows).
 
 ## Next steps
 
-- Put AgentDock on a server: [Self-hosting](Self-Hosting).
+- Put Nautelle on a server: [Self-hosting](Self-Hosting).
 - Get notified and act from your phone: [Telegram](Telegram).
 - Cut agent token spend: [Token Saver](Token-Saver).
 - Set a spending limit: [Sessions, usage and budgets](Sessions-Usage-and-Budgets).

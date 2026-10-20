@@ -1,1 +1,1 @@
-[AgentDock](https://github.com/AndreyBegma/AgentDock) · [Website](https://agentdock.luna-realm.com) · [Discord](https://discord.gg/mkQARkBs4C) · [Engineering docs](https://github.com/AndreyBegma/AgentDock/tree/develop/docs) · MIT
+[Nautelle](https://github.com/AndreyBegma/Nautelle) · [Website](https://nautelle.luna-realm.com) · [Discord](https://discord.gg/mkQARkBs4C) · [Engineering docs](https://github.com/AndreyBegma/Nautelle/tree/develop/docs) · MIT

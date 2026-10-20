@@ -2,7 +2,7 @@
 
 **Run** on a card starts a dedicated, interactive Claude Code worker for that
 card alone. You can watch it, message it and send it feedback. When it
-finishes, the card ships itself: AgentDock opens the pull request, watches CI,
+finishes, the card ships itself: Nautelle opens the pull request, watches CI,
 fixes red checks, and merges when you allow it.
 
 ## Run
@@ -18,7 +18,7 @@ fixes red checks, and merges when you allow it.
    One click with the defaults starts the worker.
 3. The runner prepares the card's own **git worktree and branch**, its own
    **tmux session** and an **interactive Claude Code session**.
-4. The worker gets AgentDock's fixed, versioned prompt: the card, branch, base
+4. The worker gets Nautelle's fixed, versioned prompt: the card, branch, base
    and spec, the project's [coding rules](Project-Settings#coding-rules), the
    approved design if there is one, and the instruction to work only in this
    worktree, commit, run the tests and call `finish_card` when done.
@@ -56,7 +56,7 @@ read-only terminal view, Telegram, and fleet slots on the Fleet page.
 
 - Text sent while the agent is busy is **queued** by Claude Code and read at
   its next step. The work is never interrupted.
-- When the agent shows a **question selector**, AgentDock shows its options as
+- When the agent shows a **question selector**, Nautelle shows its options as
   buttons plus **Other…**. A click selects that exact option.
 - Messages are text only. Control characters are stripped, the length is
   capped at 4,000 characters, and every message is audited by its hash, never
@@ -70,7 +70,7 @@ Operators and admins can send messages; viewers cannot.
 sequenceDiagram
   participant W as Worker
   participant R as Runner
-  participant A as AgentDock API
+  participant A as Nautelle API
   participant G as GitHub
   W->>W: commit (never pushes)
   R->>G: push head, open draft PR
@@ -101,7 +101,7 @@ link, what changed and why, and the acceptance checklist. A bug's PR says
 
 ### CI is watched
 
-AgentDock reads the PR's checks through the runner. The card face shows a CI
+Nautelle reads the PR's checks through the runner. The card face shows a CI
 dot next to the PR.
 
 - **Red checks or a merge conflict** start an automatic `ci_fix` round in the
@@ -164,14 +164,14 @@ after each merge.
   [Steward](Steward) · [Context Handoff](Context-Handoff)
 
 Decisions:
-[ADR-0024](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
-[ADR-0029](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0029-accepting-a-board-card-may-merge-its-pull-request-through-the-runner.md) ·
-[ADR-0032](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0032-a-cards-model-is-recommended-by-a-runner-side-assessment.md) ·
-[ADR-0035](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0035-a-card-ships-itself.md) ·
-[ADR-0043](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0043-a-card-pr-ci-never-reported-on-is-retriggered-once.md) ·
-[ADR-0045](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) ·
-Spec: [#322](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/322-card-profile-and-model-recommendation.md),
-[#329](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/329-card-pr-and-cleanup.md),
-[#359](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/359-card-ships-itself.md),
-[#489](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/489-message-a-running-session-and-answer-its.md),
-[#542](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/542-auto-merge-ships-a-card-pr-when-its-roun.md)
+[ADR-0024](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
+[ADR-0029](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0029-accepting-a-board-card-may-merge-its-pull-request-through-the-runner.md) ·
+[ADR-0032](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0032-a-cards-model-is-recommended-by-a-runner-side-assessment.md) ·
+[ADR-0035](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0035-a-card-ships-itself.md) ·
+[ADR-0043](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0043-a-card-pr-ci-never-reported-on-is-retriggered-once.md) ·
+[ADR-0045](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) ·
+Spec: [#322](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/322-card-profile-and-model-recommendation.md),
+[#329](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/329-card-pr-and-cleanup.md),
+[#359](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/359-card-ships-itself.md),
+[#489](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/489-message-a-running-session-and-answer-its.md),
+[#542](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/542-auto-merge-ships-a-card-pr-when-its-roun.md)

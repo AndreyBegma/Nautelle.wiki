@@ -1,6 +1,6 @@
 # Telegram
 
-The AgentDock bot puts the things only a person can clear in your pocket: approve a pull request or a tool call, answer a session's question, browse and run Board cards, start new work by text, photo or voice, and talk to the [AI Assistant](AI-Assistant). A Mini App opens the full web app inside Telegram.
+The Nautelle bot puts the things only a person can clear in your pocket: approve a pull request or a tool call, answer a session's question, browse and run Board cards, start new work by text, photo or voice, and talk to the [AI Assistant](AI-Assistant). A Mini App opens the full web app inside Telegram.
 
 ## Overview
 
@@ -51,7 +51,7 @@ One chat per user; a chat already linked to someone else is refused.
 | `/new [description]` | start new work: the intake interview |
 | `/newchat` | start a new conversation with the AI Assistant |
 | `/help` | list the commands |
-| `/stop` | unlink this chat from AgentDock |
+| `/stop` | unlink this chat from Nautelle |
 
 A user with exactly one project has it selected automatically. Every Board reply names its project first. Buttons on a message carry their own project, so switching projects never redirects a button already in the chat.
 
@@ -117,4 +117,4 @@ With an `https` `APP_URL`, the bot's menu button opens `/tg`, and card messages 
 
 - [AI Assistant](AI-Assistant) · [Claude Code Integration](Claude-Code-Integration) · [Steward](Steward)
 
-Decisions: [ADR-0046](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0046-the-telegram-bot-acts-on-the-board-through-a-command-router.md) · [ADR-0055](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0055-a-telegram-mini-app-signs-in-with-its-init-data.md) · [ADR-0057](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0057-telegram-voice-input-goes-through-a-configured-speech-to-text-service.md) · [ADR-0061](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0061-telegram-free-text-goes-to-the-api-assistant.md) · Spec: #22, #500, #576, #578, #580, #594, #620
+Decisions: [ADR-0046](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0046-the-telegram-bot-acts-on-the-board-through-a-command-router.md) · [ADR-0055](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0055-a-telegram-mini-app-signs-in-with-its-init-data.md) · [ADR-0057](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0057-telegram-voice-input-goes-through-a-configured-speech-to-text-service.md) · [ADR-0061](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0061-telegram-free-text-goes-to-the-api-assistant.md) · Spec: #22, #500, #576, #578, #580, #594, #620

@@ -10,7 +10,7 @@ a staged stack. Nothing lands on the Board until you accept it.
 ```mermaid
 sequenceDiagram
   actor P as You
-  participant W as AgentDock
+  participant W as Nautelle
   participant R as Runner (read-only planner)
   P->>W: New work: "What to do" + attachments + model
   W->>R: planner turn
@@ -134,16 +134,16 @@ the plan is closed.
   [Design and Stacks](Design-and-Stacks) · [Telegram](Telegram)
 
 Decisions:
-[ADR-0034](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0034-the-planner-lives-on-the-board-and-makes-cards.md) ·
-[ADR-0037](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0037-new-work-is-one-intake-that-can-split.md) ·
-[ADR-0044](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0044-stacks-staged-cards-under-one-shared-design.md) ·
-[ADR-0056](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0056-a-discussion-is-a-plan-that-never-makes-a-card.md) ·
-[ADR-0057](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0057-telegram-voice-input-goes-through-a-configured-speech-to-text-service.md) ·
-[ADR-0058](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0058-new-work-cards-are-candidates-until-accepted.md) ·
-Spec: [#337](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/337-planner-on-the-board.md),
-[#409](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/409-new-work-intake-can-split.md),
-[#524](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/524-make-the-intake-propose-a-stack-for-seve.md),
-[#574](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/574-run-the-new-work-intake-interview-from-t.md),
-[#590](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/590-add-a-discuss-mode-to-the-board-for-ques.md),
-[#592](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/592-make-new-work-cards-candidates-the-perso.md),
-[#594](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/594-accept-photos-and-voice-messages-in-the.md)
+[ADR-0034](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0034-the-planner-lives-on-the-board-and-makes-cards.md) ·
+[ADR-0037](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0037-new-work-is-one-intake-that-can-split.md) ·
+[ADR-0044](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0044-stacks-staged-cards-under-one-shared-design.md) ·
+[ADR-0056](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0056-a-discussion-is-a-plan-that-never-makes-a-card.md) ·
+[ADR-0057](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0057-telegram-voice-input-goes-through-a-configured-speech-to-text-service.md) ·
+[ADR-0058](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0058-new-work-cards-are-candidates-until-accepted.md) ·
+Spec: [#337](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/337-planner-on-the-board.md),
+[#409](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/409-new-work-intake-can-split.md),
+[#524](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/524-make-the-intake-propose-a-stack-for-seve.md),
+[#574](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/574-run-the-new-work-intake-interview-from-t.md),
+[#590](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/590-add-a-discuss-mode-to-the-board-for-ques.md),
+[#592](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/592-make-new-work-cards-candidates-the-perso.md),
+[#594](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/594-accept-photos-and-voice-messages-in-the.md)

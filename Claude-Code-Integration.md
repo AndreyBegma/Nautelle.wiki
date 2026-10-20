@@ -1,29 +1,29 @@
 # Claude Code Integration
 
-AgentDock is not only for the fleet. The **agentdock** Claude Code plugin makes the sessions you start by hand first-class: they show up in AgentDock, they can track their work as Board cards, they can read the fleet, queue and budget, and while you are away their permission prompts can be approved from the web app or Telegram. Everything goes through the runner on your machine; the plugin never talks to the server itself.
+Nautelle is not only for the fleet. The **nautelle** Claude Code plugin makes the sessions you start by hand first-class: they show up in Nautelle, they can track their work as Board cards, they can read the fleet, queue and budget, and while you are away their permission prompts can be approved from the web app or Telegram. Everything goes through the runner on your machine; the plugin never talks to the server itself.
 
 ## Overview
 
 | Part | What it gives you |
 |---|---|
-| **Hooks** | report the session's lifecycle to AgentDock: start, prompts, tool use, permission requests, notifications, stop, compaction, end |
-| **MCP server** (`agentdock`) | 15 tools the model can call against AgentDock |
-| **Slash commands** | `/agentdock:away` and `/agentdock:handoff` |
+| **Hooks** | report the session's lifecycle to Nautelle: start, prompts, tool use, permission requests, notifications, stop, compaction, end |
+| **MCP server** (`nautelle`) | 15 tools the model can call against Nautelle |
+| **Slash commands** | `/nautelle:away` and `/nautelle:handoff` |
 | **Skill** `track-work` | tells the model to put the work you ask for on the Board |
-| **`agentdock-runner claude`** | starts Claude in a tmux session that AgentDock can attach to |
+| **`nautelle-runner claude`** | starts Claude in a tmux session that Nautelle can attach to |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  CC["Claude Code session"] -- "hooks" --> H["agentdock-runner hook &lt;event&gt;"]
-  CC -- "MCP (stdio)" --> M["agentdock-runner mcp"]
+  CC["Claude Code session"] -- "hooks" --> H["nautelle-runner hook &lt;event&gt;"]
+  CC -- "MCP (stdio)" --> M["nautelle-runner mcp"]
   H -- "local socket" --> D["Runner daemon"]
   M -- "local socket" --> D
-  D -- "outbound WebSocket" --> API["AgentDock API"]
+  D -- "outbound WebSocket" --> API["Nautelle API"]
 ```
 
-1. The hook commands and the MCP server are subcommands of the same `agentdock-runner` binary.
+1. The hook commands and the MCP server are subcommands of the same `nautelle-runner` binary.
 2. They talk only to the **runner daemon** on the same machine, over a user-owned local socket. The runner token never leaves the daemon.
 3. The daemon relays typed requests to the API over its existing connection. Each method has a minimum role.
 4. Local requests act as the runner's **local user** (assigned by an admin; by default the admin who created the runner), **capped at operator**. Every write is audited with the runner as actor and the local user as `onBehalfOf`.
@@ -34,7 +34,7 @@ flowchart LR
 Install the plugin and point Claude Code's telemetry at the runner:
 
 ```sh
-agentdock-runner setup claude
+nautelle-runner setup claude
 ```
 
 | Option | Effect |
@@ -47,11 +47,11 @@ agentdock-runner setup claude
 For each profile it installs the plugin at user scope and merges the OpenTelemetry exporter settings into the profile's `settings.json` (writing a `.bak` first). It is idempotent.
 
 > [!TIP]
-> Start sessions with `agentdock-runner claude [-- <args>]` instead of `claude`. In a terminal with tmux it runs Claude inside an `agentdock-manual-*` tmux session, so an admin can watch or attach to it from the session page. Without a TTY or tmux it simply runs `claude`.
+> Start sessions with `nautelle-runner claude [-- <args>]` instead of `claude`. In a terminal with tmux it runs Claude inside an `nautelle-manual-*` tmux session, so an admin can watch or attach to it from the session page. Without a TTY or tmux it simply runs `claude`.
 
 ## MCP tools
 
-Claude shows them as `mcp__plugin_agentdock_agentdock__<tool>`.
+Claude shows them as `mcp__plugin_nautelle_nautelle__<tool>`.
 
 | Tool | Role | What it does |
 |---|---|---|
@@ -68,7 +68,7 @@ Claude shows them as `mcp__plugin_agentdock_agentdock__<tool>`.
 | `request_action` | operator | ask a person to start or stop the orchestrator, or approve a pull request |
 | `away` | operator | turn away mode on or off for this runner |
 | `track_card` | operator | track the work you just asked for as a Board card **In progress**, linked to this session |
-| `finish_card` | operator | only for a Board card worker: report the card done with a summary; AgentDock opens or updates the PR |
+| `finish_card` | operator | only for a Board card worker: report the card done with a summary; Nautelle opens or updates the PR |
 | `resume_context` | local | the card's [handoff note](Context-Handoff), read from the machine — never through the server |
 
 ## Tracking terminal work on the Board
@@ -91,11 +91,11 @@ While away mode is on, a permission prompt in any plugin-enabled session on that
 3. You **Approve** or **Deny** in **Approvals** or from the Telegram notification.
 4. Approved → the tool runs. Denied → the model gets your note. Expired or offline → the local dialog shows as usual.
 
-Turn it on or off with `/agentdock:away on|off`, `agentdock-runner away on|off`, the `away` tool, or the runner's toggle in **Admin › Runners**. Switching it off sends a "while you were away" [Steward](Steward) digest.
+Turn it on or off with `/nautelle:away on|off`, `nautelle-runner away on|off`, the `away` tool, or the runner's toggle in **Admin › Runners**. Switching it off sends a "while you were away" [Steward](Steward) digest.
 
 ## Handing work to the fleet
 
-`/agentdock:handoff [title]` (or the `handoff` tool) files the current work as a GitHub issue with what is done, what remains and the branch.
+`/nautelle:handoff [title]` (or the `handoff` tool) files the current work as a GitHub issue with what is done, what remains and the branch.
 
 > [!IMPORTANT]
 > A session never adds the ready label itself. An issue it files with `create_issue {queue: true}` or `handoff` is created unqueued, together with an **issue_queue** action request. The fleet picks it up only after a person approves it in Approvals or Telegram.
@@ -113,6 +113,6 @@ Session content also enables card **capture** (a small model suggests Inbox card
 ## See also
 
 - [Context Handoff](Context-Handoff) · [Token Saver](Token-Saver) · [Telegram](Telegram) · [Steward](Steward)
-- Runner commands: [apps/runner/README.md](https://github.com/AndreyBegma/AgentDock/blob/develop/apps/runner/README.md)
+- Runner commands: [apps/runner/README.md](https://github.com/AndreyBegma/Nautelle/blob/develop/apps/runner/README.md)
 
-Decisions: [ADR-0020](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0020-claude-code-integration-through-the-runner.md) · [ADR-0021](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0026](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) · [ADR-0030](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0030-terminal-work-and-fleet-work-appear-on-the-board.md) · [ADR-0045](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) · [ADR-0050](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0050-viewers-read-session-content-and-action-request-input.md) · [ADR-0051](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0051-a-person-queues-what-a-session-files-for-the-fleet.md) · [ADR-0052](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0052-a-remote-tool-use-request-always-carries-a-redacted-preview.md) · Spec: #201, #489
+Decisions: [ADR-0020](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0020-claude-code-integration-through-the-runner.md) · [ADR-0021](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0026](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) · [ADR-0030](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0030-terminal-work-and-fleet-work-appear-on-the-board.md) · [ADR-0045](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) · [ADR-0050](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0050-viewers-read-session-content-and-action-request-input.md) · [ADR-0051](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0051-a-person-queues-what-a-session-files-for-the-fleet.md) · [ADR-0052](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0052-a-remote-tool-use-request-always-carries-a-redacted-preview.md) · Spec: #201, #489

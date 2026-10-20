@@ -2,7 +2,7 @@
 
 ## General
 
-**Is AgentDock a hosted service?**
+**Is Nautelle a hosted service?**
 No. You run it yourself: the control plane on any server, and a runner on each
 machine that holds your repositories. See [Self-hosting](Self-Hosting).
 
@@ -54,12 +54,12 @@ merge automatically when it is. See
 [Card workers and shipping](Card-Workers-and-Shipping).
 
 **What happens when CI fails?**
-AgentDock starts a fix round on the same card, at most 3 per pull request.
+Nautelle starts a fix round on the same card, at most 3 per pull request.
 After that, it asks a person.
 
 **Why is my card "Waiting"?**
 One of its dependencies is not accepted yet. You can still run it, and
-AgentDock will warn you. Turn on **Auto-run** to start it as soon as its
+Nautelle will warn you. Turn on **Auto-run** to start it as soon as its
 dependencies are accepted. See [Board and cards](Board-and-Cards).
 
 **An agent is stuck at a prompt. What do I do?**

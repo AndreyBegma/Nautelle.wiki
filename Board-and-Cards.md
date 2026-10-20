@@ -1,7 +1,7 @@
 # Board and Cards
 
 The Board is a project's own work surface. Every piece of work is a **card**,
-numbered `C-<n>` per project and stored by AgentDock rather than GitHub. A
+numbered `C-<n>` per project and stored by Nautelle rather than GitHub. A
 card can run its own dedicated agent worker. The Board also mirrors the work
 your terminal sessions and the orchestrator fleet are doing, so you see
 everything in progress on one screen.
@@ -102,7 +102,7 @@ on**). Cycles and cards of another project are refused.
 
 ## Terminal work on the Board
 
-When the AgentDock plugin is installed, a Claude Code session in your own
+When the Nautelle plugin is installed, a Claude Code session in your own
 terminal calls `track_card` for each piece of work you ask for. The tool
 creates a card **In progress**, marked Terminal and linked to the session; a
 second call from the same session updates that card. No worker is started.
@@ -167,15 +167,15 @@ the filtered project.
   [Design and Stacks](Design-and-Stacks) · [Project Settings](Project-Settings)
 
 Decisions:
-[ADR-0024](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
-[ADR-0026](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) ·
-[ADR-0027](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0027-stored-text-is-normalized-to-english-on-the-runner.md) ·
-[ADR-0028](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0028-one-work-surface-for-cards-and-plan-tasks.md) ·
-[ADR-0030](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0030-terminal-work-and-fleet-work-appear-on-the-board.md) ·
-[ADR-0031](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0031-attachments-are-stored-by-the-api-on-a-local-volume.md) ·
-[ADR-0033](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0033-deepl-translates-stored-text-at-save-time.md) ·
-Spec: [#282](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/282-terminal-and-fleet-work-on-the-board.md),
-[#431](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/431-open-a-board-card-as-a-full-page-with-it.md),
-[#443](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/443-mark-a-card-ready-when-its-dependencies.md),
-[#452](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/452-add-multi-select-and-bulk-actions-to-boa.md),
-[#515](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/515-add-a-prominent-move-action-with-a-colum.md)
+[ADR-0024](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md) ·
+[ADR-0026](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) ·
+[ADR-0027](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0027-stored-text-is-normalized-to-english-on-the-runner.md) ·
+[ADR-0028](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0028-one-work-surface-for-cards-and-plan-tasks.md) ·
+[ADR-0030](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0030-terminal-work-and-fleet-work-appear-on-the-board.md) ·
+[ADR-0031](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0031-attachments-are-stored-by-the-api-on-a-local-volume.md) ·
+[ADR-0033](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0033-deepl-translates-stored-text-at-save-time.md) ·
+Spec: [#282](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/282-terminal-and-fleet-work-on-the-board.md),
+[#431](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/431-open-a-board-card-as-a-full-page-with-it.md),
+[#443](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/443-mark-a-card-ready-when-its-dependencies.md),
+[#452](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/452-add-multi-select-and-bulk-actions-to-boa.md),
+[#515](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/515-add-a-prominent-move-action-with-a-colum.md)

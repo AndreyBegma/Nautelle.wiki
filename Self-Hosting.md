@@ -1,6 +1,6 @@
 # Self-Hosting
 
-AgentDock's control plane is four services: the **API** (NestJS), the **web app** (Next.js), **PostgreSQL** and **Redis**. It can run anywhere your runners can reach over HTTPS — runners dial out, so the machines that hold your code need no open port. There is no one-command production installer yet; this page describes the reference deployment AgentDock's own staging runs on, and every environment variable the services read.
+Nautelle's control plane is four services: the **API** (NestJS), the **web app** (Next.js), **PostgreSQL** and **Redis**. It can run anywhere your runners can reach over HTTPS — runners dial out, so the machines that hold your code need no open port. There is no one-command production installer yet; this page describes the reference deployment Nautelle's own staging runs on, and every environment variable the services read.
 
 ```mermaid
 flowchart LR
@@ -11,15 +11,15 @@ flowchart LR
   api --> pg[("PostgreSQL 16")]
   api --> redis[("Redis 7.4<br/>schedule timers")]
   api --- att[("attachments volume")]
-  runner["agentdock-runner<br/>(your machines)"] -->|"wss://host/api/runner"| caddy
+  runner["nautelle-runner<br/>(your machines)"] -->|"wss://host/api/runner"| caddy
 ```
 
 ## The reference deployment
 
-The recipe lives in [`deploy/`](https://github.com/AndreyBegma/AgentDock/tree/develop/deploy) and [`deploy/README.md`](https://github.com/AndreyBegma/AgentDock/blob/develop/deploy/README.md):
+The recipe lives in [`deploy/`](https://github.com/AndreyBegma/Nautelle/tree/develop/deploy) and [`deploy/README.md`](https://github.com/AndreyBegma/Nautelle/blob/develop/deploy/README.md):
 
-- **Docker Compose** runs PostgreSQL, Redis, the API, the web app, Caddy and cloudflared on a private network ([`docker-compose.yml`](https://github.com/AndreyBegma/AgentDock/blob/develop/deploy/staging/docker-compose.yml)). Nothing is published on the host.
-- **Caddy** gives everything one origin: `/api/*` goes to the API with the prefix stripped, WebSockets included, and everything else to the web app ([`Caddyfile`](https://github.com/AndreyBegma/AgentDock/blob/develop/deploy/staging/Caddyfile)). Cookies stay first-party. It also caps request bodies at 10 MB and sets security headers.
+- **Docker Compose** runs PostgreSQL, Redis, the API, the web app, Caddy and cloudflared on a private network ([`docker-compose.yml`](https://github.com/AndreyBegma/Nautelle/blob/develop/deploy/staging/docker-compose.yml)). Nothing is published on the host.
+- **Caddy** gives everything one origin: `/api/*` goes to the API with the prefix stripped, WebSockets included, and everything else to the web app ([`Caddyfile`](https://github.com/AndreyBegma/Nautelle/blob/develop/deploy/staging/Caddyfile)). Cookies stay first-party. It also caps request bodies at 10 MB and sets security headers.
 - **A Cloudflare Tunnel** publishes that origin; **Cloudflare Access** can sit in front of it.
 - **The API migrates and seeds in its entrypoint** (`prisma migrate deploy`, then the idempotent seed) and refuses to start if either fails. Deploying is replacing containers.
 
@@ -38,7 +38,7 @@ docker build --pull -t agentdock-web -f apps/web/Dockerfile \
 
 ### 2. Configure
 
-Copy the examples and fill them in. The reference stack uses `.env` for the compose passwords and `env/api.env`, `env/cloudflared.env` for the services ([`deploy/staging/env/`](https://github.com/AndreyBegma/AgentDock/tree/develop/deploy/staging/env)). Generate random secrets on the host — never commit them:
+Copy the examples and fill them in. The reference stack uses `.env` for the compose passwords and `env/api.env`, `env/cloudflared.env` for the services ([`deploy/staging/env/`](https://github.com/AndreyBegma/Nautelle/tree/develop/deploy/staging/env)). Generate random secrets on the host — never commit them:
 
 ```sh
 openssl rand -base64 32   # APP_ENCRYPTION_KEY, LLM_SECRETS_KEY
@@ -67,7 +67,7 @@ docker exec -it <api-container> node dist/src/cli/admin-create.js
 In the web app, **Admin › Runners › Add runner**, then on each machine:
 
 ```sh
-agentdock-runner pair --server https://<host>/api --code XXXX-XXXX --allow-root ~/dev
+nautelle-runner pair --server https://<host>/api --code XXXX-XXXX --allow-root ~/dev
 ```
 
 Behind Cloudflare Access, give the runner a service token with `--access-client-id` and `--access-client-secret-stdin`. Let the service token through on `/api/runner` and `/api/runners/pair`, and leave `/api/hooks/*` open — inbound webhooks and Claude Code hooks authenticate with their own signatures and tokens. See [Installing the Runner](Installing-the-Runner).
@@ -140,6 +140,6 @@ Redis holds only schedule timers, which the API rebuilds from PostgreSQL. Keep `
 ## See also
 
 - [Installing the Runner](Installing-the-Runner) · [Security and Access](Security-and-Access) · [Automation](Automation#github-app)
-- [deploy/README.md](https://github.com/AndreyBegma/AgentDock/blob/develop/deploy/README.md)
+- [deploy/README.md](https://github.com/AndreyBegma/Nautelle/blob/develop/deploy/README.md)
 
-Decisions: [ADR-0007](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0007-postgresql-only.md) · [ADR-0015](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md) · [ADR-0016](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0016-staging-on-the-agent-host-behind-a-cloudflare-tunnel.md) · [ADR-0031](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0031-attachments-are-stored-by-the-api-on-a-local-volume.md) · [ADR-0059](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · Spec: [#368](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/368-staging-deploy-no-drops.md)
+Decisions: [ADR-0007](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0007-postgresql-only.md) · [ADR-0015](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md) · [ADR-0016](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0016-staging-on-the-agent-host-behind-a-cloudflare-tunnel.md) · [ADR-0031](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0031-attachments-are-stored-by-the-api-on-a-local-volume.md) · [ADR-0059](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · Spec: [#368](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/368-staging-deploy-no-drops.md)

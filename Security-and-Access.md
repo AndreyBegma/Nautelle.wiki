@@ -1,6 +1,6 @@
 # Security and Access
 
-AgentDock can start agents on machines that hold your source code, GitHub credentials and paid model subscriptions — so those machines are the asset it protects. This page explains who can do what, how accounts work, what the audit log guarantees, why a compromised server still cannot do whatever it wants on a runner, and exactly what data leaves your machines.
+Nautelle can start agents on machines that hold your source code, GitHub credentials and paid model subscriptions — so those machines are the asset it protects. This page explains who can do what, how accounts work, what the audit log guarantees, why a compromised server still cannot do whatever it wants on a runner, and exactly what data leaves your machines.
 
 ```mermaid
 flowchart TB
@@ -24,7 +24,7 @@ flowchart TB
 
 ## Accounts
 
-AgentDock uses local accounts: email and password (argon2id), with a server-side cookie session and a CSRF token on every state-changing request.
+Nautelle uses local accounts: email and password (argon2id), with a server-side cookie session and a CSRF token on every state-changing request.
 
 1. **The first admin** is created from the command line — the seed creates no users:
 
@@ -69,7 +69,7 @@ Every privileged action — sign-ins, user and role changes, runner commands, ap
 The runner is the only party that can refuse what the server asks, and it does so in two layers.
 
 1. **A typed command allowlist.** The runner accepts only named commands with strict argument schemas — never a shell string. Paths are confined to registered project roots and their worktrees. Runners advertise which commands they support.
-2. **A local security policy the server cannot change.** It lives in the runner's own config, and only `agentdock-runner policy` on the machine writes it. It decides which directories may hold projects, the highest permission mode any launch may use (`auto` by default), and whether terminal typing, profile-wide skill installs and messages into running sessions are allowed (all off by default). A refusal names the rule and the exact command that lifts it. See [Installing the Runner](Installing-the-Runner#the-local-security-policy).
+2. **A local security policy the server cannot change.** It lives in the runner's own config, and only `nautelle-runner policy` on the machine writes it. It decides which directories may hold projects, the highest permission mode any launch may use (`auto` by default), and whether terminal typing, profile-wide skill installs and messages into running sessions are allowed (all off by default). A refusal names the rule and the exact command that lifts it. See [Installing the Runner](Installing-the-Runner#the-local-security-policy).
 
 Other protections:
 
@@ -89,8 +89,8 @@ With **away mode** on, Claude Code permission prompts become **action requests**
 
 | Data | Where it goes | When |
 |---|---|---|
-| Session **metadata** (names, ids, timing, token counts) | your AgentDock API | always |
-| Session **content** (prompts, replies, tool I/O) | your AgentDock API, redacted on the runner | only for projects where an admin turned it on |
+| Session **metadata** (names, ids, timing, token counts) | your Nautelle API | always |
+| Session **content** (prompts, replies, tool I/O) | your Nautelle API, redacted on the runner | only for projects where an admin turned it on |
 | Agent credentials (Claude, Codex, `gh`) | nowhere | never |
 | Stored text people save (titles, bodies, feedback) | DeepL | only when `DEEPL_API_KEY` is set; otherwise a small model on the runner normalizes it |
 | Assistant conversations and the data its tools read | the AI provider an admin configured (Anthropic, OpenAI, xAI, OpenRouter) | only when the assistant is used |
@@ -105,6 +105,6 @@ Pull-request pipelines are **untrusted**: anyone who can push a branch, a card w
 ## See also
 
 - [Installing the Runner](Installing-the-Runner) · [Self-Hosting](Self-Hosting) · [Sessions, Usage and Budgets](Sessions-Usage-and-Budgets)
-- [Security architecture](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/security.md)
+- [Security architecture](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/security.md)
 
-Decisions: [ADR-0008](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0008-local-accounts-with-admin-approved-registration.md) · [ADR-0010](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0010-typed-command-allowlist-on-the-runner.md) · [ADR-0021](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0033](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0033-deepl-translates-stored-text-at-save-time.md) · [ADR-0047](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0047-a-runner-local-security-policy-the-server-cannot-change.md) · [ADR-0048](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0048-failed-passwords-slow-the-source-never-lock-the-account.md) · [ADR-0049](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0049-runner-releases-are-signed-and-cut-only-from-protected-tags.md) · [ADR-0052](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0052-a-remote-tool-use-request-always-carries-a-redacted-preview.md) · [ADR-0053](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0053-pull-request-pipelines-are-untrusted.md) · [ADR-0059](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · Spec: [#3](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/3-auth-and-access.md), [#8](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/8-audit-log.md)
+Decisions: [ADR-0008](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0008-local-accounts-with-admin-approved-registration.md) · [ADR-0010](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0010-typed-command-allowlist-on-the-runner.md) · [ADR-0021](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) · [ADR-0033](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0033-deepl-translates-stored-text-at-save-time.md) · [ADR-0047](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0047-a-runner-local-security-policy-the-server-cannot-change.md) · [ADR-0048](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0048-failed-passwords-slow-the-source-never-lock-the-account.md) · [ADR-0049](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0049-runner-releases-are-signed-and-cut-only-from-protected-tags.md) · [ADR-0052](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0052-a-remote-tool-use-request-always-carries-a-redacted-preview.md) · [ADR-0053](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0053-pull-request-pipelines-are-untrusted.md) · [ADR-0059](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · Spec: [#3](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/3-auth-and-access.md), [#8](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/8-audit-log.md)

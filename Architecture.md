@@ -1,6 +1,6 @@
 # Architecture
 
-AgentDock has two halves. The **control plane** is the web app, the API and
+Nautelle has two halves. The **control plane** is the web app, the API and
 the database; it can run anywhere. The **runner** is a small daemon on each
 machine that holds repositories and agents. The control plane decides and
 records. The runner observes and acts. Nothing else reaches into your
@@ -25,7 +25,7 @@ flowchart LR
   end
 
   subgraph machine["Each machine with repositories"]
-    runner["agentdock-runner"]
+    runner["nautelle-runner"]
     tmux["tmux sessions"]
     wt["git worktrees"]
     claude["Claude Code"]
@@ -45,28 +45,28 @@ flowchart LR
 1. **The control plane never touches a project's filesystem.** Everything it
    knows came from a runner, and everything it changes goes through a runner
    command. Local mode is the same runner on the same machine.
-   ([ADR-0001](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0001-control-plane-and-per-machine-runner.md))
+   ([ADR-0001](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0001-control-plane-and-per-machine-runner.md))
 2. **The runner obeys a schema, not a shell.** Commands are typed and
    allowlisted. A runner advertises the commands it supports, and its local
    policy can refuse more.
-   ([ADR-0010](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0010-typed-command-allowlist-on-the-runner.md),
-   [ADR-0023](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0023-runners-advertise-their-commands.md),
-   [ADR-0047](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0047-a-runner-local-security-policy-the-server-cannot-change.md))
+   ([ADR-0010](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0010-typed-command-allowlist-on-the-runner.md),
+   [ADR-0023](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0023-runners-advertise-their-commands.md),
+   [ADR-0047](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0047-a-runner-local-security-policy-the-server-cannot-change.md))
 3. **Runners dial out.** A machine needs no open port. The runner opens a
    WebSocket to the API and authenticates with the token it got when it was
    paired.
-4. **Observe the orchestrator; do not replace it.** For the fleet, AgentDock
+4. **Observe the orchestrator; do not replace it.** For the fleet, Nautelle
    starts the Code Sentinel orchestrator and reads what it writes.
-   ([ADR-0005](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0005-drive-the-cs-orchestrator-skill-do-not-reimplement-it.md))
-5. **GitHub is the fleet's queue; the Board is AgentDock's.** The fleet
-   takes ready-labelled GitHub issues. Board cards are stored by AgentDock and
+   ([ADR-0005](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0005-drive-the-cs-orchestrator-skill-do-not-reimplement-it.md))
+5. **GitHub is the fleet's queue; the Board is Nautelle's.** The fleet
+   takes ready-labelled GitHub issues. Board cards are stored by Nautelle and
    run by dedicated card workers.
-   ([ADR-0004](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md),
-   [ADR-0024](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md))
+   ([ADR-0004](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md),
+   [ADR-0024](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0024-board-cards-and-dedicated-card-workers.md))
 6. **One database.** PostgreSQL holds everything. Schedule timers are BullMQ
    jobs on Redis, rebuilt from PostgreSQL.
-   ([ADR-0007](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0007-postgresql-only.md),
-   [ADR-0015](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md))
+   ([ADR-0007](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0007-postgresql-only.md),
+   [ADR-0015](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0015-schedules-run-on-bullmq.md))
 
 ## How data flows in
 
@@ -101,7 +101,7 @@ sequence number. The API removes duplicates.
 
 - **Into the control plane:** events, session metadata and usage. Session
   *content*, meaning prompts and replies, is sent only for projects that opt in
-  ([ADR-0021](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md)).
+  ([ADR-0021](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md)).
 - **From the control plane to third parties, only if you configure them:**
   the GitHub App, the LLM providers behind the [AI assistant](AI-Assistant),
   DeepL for translating stored text, and a speech-to-text service for
@@ -115,14 +115,14 @@ sequence number. The API removes duplicates.
 | `apps/web` | Next.js 16 (App Router) and React 19 on the [glass-ui](https://www.npmjs.com/package/@andrewbehma/glass-ui) design system. It talks only to the API. |
 | `apps/runner` | A Bun daemon compiled to a single binary. It runs the collectors, the typed executor, the Claude Code adapter, the MCP server and the Token Saver filter. |
 | `packages/shared` | Framework-free protocol types: runner messages, the event schema and the command schema. |
-| `plugins/agentdock` | The Claude Code plugin: hooks, the MCP server and the `track-work` skill. |
+| `plugins/nautelle` | The Claude Code plugin: hooks, the MCP server and the `track-work` skill. |
 
 ## Deeper reading
 
-- [Architecture overview](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/overview.md)
-- [Runner protocol](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/runner-protocol.md)
-- [Event schema](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/event-schema.md)
-- [Data model](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/data-model.md)
-- [Security](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/security.md)
-- [Cost model](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/cost-model.md)
-- [All ADRs](https://github.com/AndreyBegma/AgentDock/tree/develop/docs/adr)
+- [Architecture overview](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/overview.md)
+- [Runner protocol](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/runner-protocol.md)
+- [Event schema](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/event-schema.md)
+- [Data model](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/data-model.md)
+- [Security](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/security.md)
+- [Cost model](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/cost-model.md)
+- [All ADRs](https://github.com/AndreyBegma/Nautelle/tree/develop/docs/adr)

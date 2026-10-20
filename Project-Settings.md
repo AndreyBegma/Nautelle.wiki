@@ -38,14 +38,14 @@ flowchart LR
   agents launch with by default.
 - **Merge approval**: your intent that a person approves every fleet pull
   request before the orchestrator merges it. The orchestrator obeys the
-  project's own config. AgentDock warns when the two disagree.
+  project's own config. Nautelle warns when the two disagree.
 - A danger zone to remove the project.
 
 ## Docs source
 
 Where the project's specs, ADRs and roadmap live: an in-repo folder or a
 separate docs repository (`owner/name`). The **Spec folder** is relative to
-the docs root; card and plan specs are written there. AgentDock detects the
+the docs root; card and plan specs are written there. Nautelle detects the
 source when you connect a project, and you can override it here.
 
 ## Coding rules
@@ -68,7 +68,7 @@ oversized rule set is cut with an explicit marker.
 
 ## Orchestrator
 
-How AgentDock starts the Code Sentinel orchestrator for this project:
+How Nautelle starts the Code Sentinel orchestrator for this project:
 
 - **Runtime profile**: none uses the project's default profile.
 - **Model**.
@@ -127,7 +127,7 @@ See [Board and Cards](Board-and-Cards) and
 ## Token saver
 
 A switch, **on by default**, and **MCP servers agents load**: the servers from
-the project's runtime profiles that agents may load. `agentdock` is always
+the project's runtime profiles that agents may load. `nautelle` is always
 loaded. Off launches every agent exactly as before.
 See [Token Saver](Token-Saver).
 
@@ -146,7 +146,7 @@ See [Steward](Steward).
 ## Sessions
 
 - **Terminal → Board**: the checklist for connecting Claude Code sessions you
-  start by hand, through the agentdock plugin.
+  start by hand, through the nautelle plugin.
 - **Keep session content**: off by default, so only metadata is kept. On, it
   also keeps prompts, tool inputs and outputs, and responses. Redaction is
   pattern-based.
@@ -162,11 +162,11 @@ Capture and message previews of a session's questions need session content.
   [Steward](Steward)
 
 Decisions:
-[ADR-0012](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0012-detect-where-a-projects-documentation-lives.md) ·
-[ADR-0021](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) ·
-[ADR-0026](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) ·
-[ADR-0036](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0036-specs-may-be-written-to-an-external-docs-repository.md) ·
-Spec: [#582](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/582-add-a-project-rules-screen-with-toggles.md),
-[#584](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/584-scan-a-new-project-for-coding-rule-candi.md),
-[#586](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/586-inject-enabled-project-rules-into-agent.md),
-[#359](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/359-card-ships-itself.md)
+[ADR-0012](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0012-detect-where-a-projects-documentation-lives.md) ·
+[ADR-0021](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0021-session-content-is-opt-in-per-project.md) ·
+[ADR-0026](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0026-card-capture-reads-opt-in-session-content.md) ·
+[ADR-0036](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0036-specs-may-be-written-to-an-external-docs-repository.md) ·
+Spec: [#582](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/582-add-a-project-rules-screen-with-toggles.md),
+[#584](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/584-scan-a-new-project-for-coding-rule-candi.md),
+[#586](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/586-inject-enabled-project-rules-into-agent.md),
+[#359](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/359-card-ships-itself.md)

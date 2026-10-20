@@ -23,18 +23,18 @@ Token Saver also switches on [Context Handoff](Context-Handoff): there is no sep
 flowchart LR
   A["Agent runs a Bash command"] --> B{"filter-hook:<br/>safe to rewrite?"}
   B -- "no" --> C["Command runs as written"]
-  B -- "yes" --> D["agentdock-runner filter -- cmd"]
+  B -- "yes" --> D["nautelle-runner filter -- cmd"]
   D --> E["Full output saved to<br/>&lt;run dir&gt;/raw/&lt;n&gt;.log"]
   D --> F{"Shorter, and every<br/>error line kept?"}
   F -- "yes" --> G["Agent sees the compressed output<br/>+ a footer with the raw path"]
   F -- "no" --> H["Agent sees the original output"]
 ```
 
-1. The runner launches Claude with a `PreToolUse` hook (`agentdock-runner filter-hook`).
+1. The runner launches Claude with a `PreToolUse` hook (`nautelle-runner filter-hook`).
 2. When the agent calls Bash, the hook decides whether the call can be rewritten without changing what the session is allowed to run (see [When the filter does not apply](#when-the-filter-does-not-apply)).
-3. A rewritten call runs through `agentdock-runner filter`. The command's complete output is saved byte for byte; a filter family for that command compresses it.
+3. A rewritten call runs through `nautelle-runner filter`. The command's complete output is saved byte for byte; a filter family for that command compresses it.
 4. The engine checks the result. If any error, failure, warning or stack-frame line is missing, or the result is not shorter, the agent gets the original output.
-5. The agent sees a footer such as `[agentdock filter: 412 lines hidden · full output: <path> · AGENTDOCK_RAW=1 to bypass]` and can read the raw file when it needs a hidden line.
+5. The agent sees a footer such as `[nautelle filter: 412 lines hidden · full output: <path> · NAUTELLE_RAW=1 to bypass]` and can read the raw file when it needs a hidden line.
 
 ## What is never hidden
 
@@ -72,12 +72,12 @@ The runner guards Claude's `Read` tool itself, whatever plugins the profile has:
 - A **repeated read of an unchanged range** is refused once with a reminder.
 - Repeating the same call reads the file.
 
-## Bypass: `AGENTDOCK_RAW=1`
+## Bypass: `NAUTELLE_RAW=1`
 
 To run one command with no filtering, put the variable in front of it:
 
 ```sh
-AGENTDOCK_RAW=1 bun run test
+NAUTELLE_RAW=1 bun run test
 ```
 
 The worker prompt tells agents about it, and you can tell an agent to re-run something that way. Bypassed commands are counted: a high **bypass rate** on the dashboard means the filter is getting in the way.
@@ -86,8 +86,8 @@ The worker prompt tells agents about it, and you can tell an agent to re-run som
 
 **Project › Settings › Token saver › MCP servers agents load** has one checkbox per server the runner reports for the project's profiles.
 
-- `agentdock` is always loaded and is not in the list.
-- **An empty list means `agentdock` only.** A card that needs Playwright or GlitchTip needs its checkbox ticked.
+- `nautelle` is always loaded and is not in the list.
+- **An empty list means `nautelle` only.** A card that needs Playwright or GlitchTip needs its checkbox ticked.
 - A name that no profile reports any more stays visible and marked, so saving never drops it silently.
 - Only a **project administrator** can save.
 
@@ -106,7 +106,7 @@ Filter figures are **estimates**, marked **≈**: hidden bytes ÷ 4 is the token
 
 ## Manual sessions and `/cs-eco`
 
-`/cs-eco` is the Code Sentinel plugin's token saver for sessions the runner did not launch: your own terminal, the orchestrator's session and fleet workers. It runs the same `agentdock-runner filter-hook`. The runner picks up its stats for sessions whose working directory is inside a watched project root, and the dashboard shows them as **Manual session**. A session outside every watched root is never reported.
+`/cs-eco` is the Code Sentinel plugin's token saver for sessions the runner did not launch: your own terminal, the orchestrator's session and fleet workers. It runs the same `nautelle-runner filter-hook`. The runner picks up its stats for sessions whose working directory is inside a watched project root, and the dashboard shows them as **Manual session**. A session outside every watched root is never reported.
 
 ## Settings
 
@@ -124,7 +124,7 @@ A card worker may not finish without a pull-request description that has `Closes
 ## See also
 
 - [Context Handoff](Context-Handoff) · [Steward](Steward) · [Claude Code Integration](Claude-Code-Integration)
-- User guide: [docs/guides/token-saver.md](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/guides/token-saver.md)
-- For filter authors: [docs/guides/token-saver-filter.md](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/guides/token-saver-filter.md)
+- User guide: [docs/guides/token-saver.md](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/guides/token-saver.md)
+- For filter authors: [docs/guides/token-saver-filter.md](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/guides/token-saver-filter.md)
 
-Decisions: [ADR-0039](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0039-token-saver.md) · Spec: #445, #475, #610, #612, #614, #616, #626
+Decisions: [ADR-0039](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0039-token-saver.md) · Spec: #445, #475, #610, #612, #614, #616, #626

@@ -83,11 +83,11 @@ Lines you add or change are marked as yours, and **the agent never rewrites them
 
 ### In your own terminal
 
-A Claude Code session you start in a card's worktree or branch receives the note through the agentdock plugin's `SessionStart` hook. `track_card` on that card returns it, and the `resume_context` MCP tool returns it on demand — read from the machine, so it works with session content off. See [Claude Code Integration](Claude-Code-Integration).
+A Claude Code session you start in a card's worktree or branch receives the note through the nautelle plugin's `SessionStart` hook. `track_card` on that card returns it, and the `resume_context` MCP tool returns it on demand — read from the machine, so it works with session content off. See [Claude Code Integration](Claude-Code-Integration).
 
 ## See also
 
 - [Token Saver](Token-Saver) · [Steward](Steward) · [Claude Code Integration](Claude-Code-Integration)
-- User guide: [docs/guides/context-handoff.md](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/guides/context-handoff.md)
+- User guide: [docs/guides/context-handoff.md](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/guides/context-handoff.md)
 
-Decisions: [ADR-0042](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0042-context-handoff.md) · Spec: #449, #494
+Decisions: [ADR-0042](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0042-context-handoff.md) · Spec: #449, #494

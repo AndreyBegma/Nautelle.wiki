@@ -1,6 +1,6 @@
 # AI Assistant
 
-The AI Assistant is a chat that knows your Board and your fleet. Open it from any page, ask what is stuck, what a card is about or what the budget looks like, and have it draft or queue cards for you. It runs in the AgentDock API through an **LLM provider gateway** you configure — Anthropic, OpenAI, xAI Grok or OpenRouter — with encrypted keys, an enabled-model list and monthly spend caps.
+The AI Assistant is a chat that knows your Board and your fleet. Open it from any page, ask what is stuck, what a card is about or what the budget looks like, and have it draft or queue cards for you. It runs in the Nautelle API through an **LLM provider gateway** you configure — Anthropic, OpenAI, xAI Grok or OpenRouter — with encrypted keys, an enabled-model list and monthly spend caps.
 
 ## Overview
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Setting up providers (admin)
 
-1. Set `LLM_SECRETS_KEY` in the API environment — 32 random bytes, base64 (`openssl rand -base64 32`). Without a valid key the gateway does not start: no AI feature runs and no key can be stored, but the rest of AgentDock runs on.
+1. Set `LLM_SECRETS_KEY` in the API environment — 32 random bytes, base64 (`openssl rand -base64 32`). Without a valid key the gateway does not start: no AI feature runs and no key can be stored, but the rest of Nautelle runs on.
 2. Open **Admin › AI providers**.
 3. For each provider: set the API key, then **Test** it — the test is a call that costs nothing.
 4. Enable the models you want. A model can be enabled only when **Admin › Prices** prices it.
@@ -96,4 +96,4 @@ Free text you send the bot goes to the assistant as you, and continues one conve
 
 - [Telegram](Telegram) · [Claude Code Integration](Claude-Code-Integration)
 
-Decisions: [ADR-0059](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · [ADR-0060](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0060-assistant-conversations-are-personal-and-bilingual-from-one-model-call.md) · [ADR-0061](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0061-telegram-free-text-goes-to-the-api-assistant.md) · Spec: #598, #600, #608, #618
+Decisions: [ADR-0059](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0059-the-api-calls-llm-providers-directly-for-assistant-features.md) · [ADR-0060](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0060-assistant-conversations-are-personal-and-bilingual-from-one-model-call.md) · [ADR-0061](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0061-telegram-free-text-goes-to-the-api-assistant.md) · Spec: #598, #600, #608, #618

@@ -1,6 +1,6 @@
 # Fleet and Orchestrator
 
-The fleet is the set of agent workers the [Code Sentinel](https://github.com/AndreyBegma/code-sentinel-skills) orchestrator dispatches for a project: one **slot** per ready GitHub issue, each in its own git worktree and tmux session. AgentDock does not reimplement the orchestrator — it observes what the orchestrator writes, and drives it through the same mechanisms the skill itself uses. This page covers watching the fleet, steering it, the queue it draws from, and approving what it produces.
+The fleet is the set of agent workers the [Code Sentinel](https://github.com/AndreyBegma/code-sentinel-skills) orchestrator dispatches for a project: one **slot** per ready GitHub issue, each in its own git worktree and tmux session. Nautelle does not reimplement the orchestrator — it observes what the orchestrator writes, and drives it through the same mechanisms the skill itself uses. This page covers watching the fleet, steering it, the queue it draws from, and approving what it produces.
 
 ```mermaid
 flowchart LR
@@ -49,15 +49,15 @@ Operators of a project control the orchestrator from the fleet page:
 
 | Action | Effect |
 |---|---|
-| **Start** / **Next** | launches `/code-sentinel:orchestrator start` or `next` through the project's runtime profile, in a tmux session `agentdock-orch-<project>` |
+| **Start** / **Next** | launches `/code-sentinel:orchestrator start` or `next` through the project's runtime profile, in a tmux session `nautelle-orch-<project>` |
 | **Stop** | stops the orchestrator |
 | **Status** | asks the orchestrator for its status |
 | **Stop slot** | stops one worker |
 | **Message worker** | types a message into a worker's session; the orchestrator is told through `events.jsonl` |
 
-The default profile, model and permission mode are set in **Project › Settings › Orchestrator**. Every action is a typed runner command, checked against your project role, written to the [audit log](Security-and-Access#audit-log) and recorded as an event. Messaging a running session must also be allowed on the machine with `agentdock-runner policy set commands.slot.message true` (see [Installing the Runner](Installing-the-Runner#the-local-security-policy)).
+The default profile, model and permission mode are set in **Project › Settings › Orchestrator**. Every action is a typed runner command, checked against your project role, written to the [audit log](Security-and-Access#audit-log) and recorded as an event. Messaging a running session must also be allowed on the machine with `nautelle-runner policy set commands.slot.message true` (see [Installing the Runner](Installing-the-Runner#the-local-security-policy)).
 
-AgentDock never dispatches a specific issue or changes a slot's model — the orchestrator decides.
+Nautelle never dispatches a specific issue or changes a slot's model — the orchestrator decides.
 
 ## Live pane and terminal attach
 
@@ -73,7 +73,7 @@ Limits: a 15-minute idle timeout, 4 hours maximum, at most 2 attaches per runner
 
 ## Queue
 
-**Project › Queue** shows the project's open GitHub issues with the ready label — the orchestrator's queue ([GitHub issues are the task queue](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md)). Each issue carries a computed state, the reason and what would clear it:
+**Project › Queue** shows the project's open GitHub issues with the ready label — the orchestrator's queue ([GitHub issues are the task queue](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md)). Each issue carries a computed state, the reason and what would clear it:
 
 | State | Meaning |
 |---|---|
@@ -94,7 +94,7 @@ When the orchestrator has written a fresher verdict on a round board, its verdic
 - **Approve** — the orchestrator merges it.
 - **Request changes** — a note goes back to the worker through the orchestrator.
 
-AgentDock never merges a fleet PR itself, and every decision is audited.
+Nautelle never merges a fleet PR itself, and every decision is audited.
 
 **Action requests.** Decisions a Claude Code session asks a person for — a permission prompt while **away mode** is on, or an issue a session filed for the fleet, which waits until a person approves queuing it. Each request shows a redacted preview of the tool input. Approve or deny here, from a notification, or in Telegram. See [Claude Code Integration](Claude-Code-Integration).
 
@@ -108,6 +108,6 @@ Both are scoped by project membership.
 ## See also
 
 - [Board and Cards](Board-and-Cards) · [Sessions, Usage and Budgets](Sessions-Usage-and-Budgets) · [Automation](Automation)
-- [Event schema](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/event-schema.md) · [Runner protocol](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/architecture/runner-protocol.md)
+- [Event schema](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/event-schema.md) · [Runner protocol](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/architecture/runner-protocol.md)
 
-Decisions: [ADR-0002](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0002-structured-orchestrator-events-markdown-as-fallback.md) · [ADR-0004](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md) · [ADR-0005](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0005-drive-the-cs-orchestrator-skill-do-not-reimplement-it.md) · [ADR-0045](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) · Spec: [#11](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/11-fleet-observation.md), [#16](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/16-consume-code-sentinel-events.md), [#17](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/17-orchestrator-and-slot-control.md), [#18](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/18-live-worker-pane.md), [#19](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/19-task-queue.md), [#20](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/20-merge-approval-queue.md), [#21](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/21-activity-feed-and-history.md), [#29](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/29-terminal-attach.md), [#160](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/160-agent-workspace.md), [#522](https://github.com/AndreyBegma/AgentDock/blob/develop/docs/specs/522-let-the-person-scroll-back-through-a-ter.md)
+Decisions: [ADR-0002](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0002-structured-orchestrator-events-markdown-as-fallback.md) · [ADR-0004](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0004-github-issues-are-the-task-queue.md) · [ADR-0005](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0005-drive-the-cs-orchestrator-skill-do-not-reimplement-it.md) · [ADR-0045](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/adr/0045-a-person-may-message-a-running-session-the-orchestrator-is-told.md) · Spec: [#11](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/11-fleet-observation.md), [#16](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/16-consume-code-sentinel-events.md), [#17](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/17-orchestrator-and-slot-control.md), [#18](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/18-live-worker-pane.md), [#19](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/19-task-queue.md), [#20](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/20-merge-approval-queue.md), [#21](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/21-activity-feed-and-history.md), [#29](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/29-terminal-attach.md), [#160](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/160-agent-workspace.md), [#522](https://github.com/AndreyBegma/Nautelle/blob/develop/docs/specs/522-let-the-person-scroll-back-through-a-ter.md)
